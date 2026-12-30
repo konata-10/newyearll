@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для самого лучшего папы ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #442020, #140b0b 80%);
+    font-family: Georgia, serif;
+    color: #fff;
+}
+
+/* Звёзды */
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    animation: fall linear infinite;
+    opacity: .8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 65px;
+    animation: appear 2s ease;
+}
+
+.title h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    color: #f5d58b;
+    text-shadow: 0 0 20px #d49b43;
+}
+
+.title p {
+    margin-top: 15px;
+    font-size: 19px;
+    color: #e8d4b0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Конверт */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #d7b77d;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 15px 50px #000;
+    transition: .7s;
+}
+
+.envelope:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 60px #000;
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #e7d0a1, #b99559);
+    z-index: 2;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 115px solid #f1d8a6;
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 4;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 115px solid #c5a36d;
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle, #f8d78a, #9b6523);
+    border-radius: 50%;
+    top: 75px;
+    left: 122px;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    box-shadow: 0 3px 12px #58330b;
+    transition: .4s;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope.open {
+    animation: disappear 1s 1.3s forwards;
+}
+
+@keyframes disappear {
+    to {
+        opacity: 0;
+        transform: scale(.2) translateY(200px);
+        visibility: hidden;
+    }
+}
+
+.hint {
+    margin-top: 45px;
+    color: #e8c98d;
+    font-size: 17px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .4; }
+}
+
+/* Письмо */
+.letter {
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 100%);
+    width: min(90%, 750px);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #fff8e9, #ead9b9);
+    color: #49331e;
+    padding: 45px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 100px #000;
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 1.2s cubic-bezier(.2,.8,.2,1),
+                opacity 1s;
+}
+
+.letter.show {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #86541f;
+    font-size: clamp(25px, 5vw, 38px);
+    margin-bottom: 30px;
+}
+
+.letter .decoration {
+    text-align: center;
+    color: #b48a45;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.signature {
+    text-align: right !important;
+    color: #85531e;
+    font-size: 21px !important;
+    margin-top: 30px;
+}
+
+.close {
+    display: block;
+    margin: 25px auto 0;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    background: #895c2c;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.close:hover {
+    background: #603b1b;
+}
+
+@media(max-width: 500px) {
+    .letter {
+        padding: 30px 22px;
+        max-height: 88vh;
+    }
+
+    .letter p {
+        font-size: 16px;
+    }
+
+    .envelope {
+        transform: scale(.85);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<div class="container" id="main">
+
+    <div class="title">
+        <h1>С Новым годом, папа!</h1>
+        <p>Для самого дорогого и родного человека ❤️</p>
+    </div>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-body"></div>
+        <div class="seal">★</div>
+    </div>
+
+    <div class="hint">✉ Нажми на конверт, чтобы открыть письмо</div>
+
+</div>
+
+<div class="letter" id="letter">
+
+    <div class="decoration">✦ ❄ ✦</div>
+
+    <h2>Дорогой папа!</h2>
+
+    <p>
+        Поздравляю тебя с Новым годом! ❤️
+    </p>
+
+    <p>
+        Хочу пожелать тебе прежде всего крепкого здоровья,
+        счастья, спокойствия и побольше поводов для улыбки.
+        Пусть каждый новый день приносит что-то хорошее,
+        а все трудности остаются позади.
+    </p>
+
+    <p>
+        Спасибо тебе за всё, что ты для меня делаешь.
+        За твою поддержку, заботу, терпение и за то,
+        что ты всегда стараешься сделать для нашей семьи
+        самое лучшее.
+    </p>
+
+    <p>
+        Возможно, я не всегда говорю об этом вслух,
+        но я очень ценю тебя и всё, что ты делаешь.
+        Я благодарен за то, что ты мой папа.
+    </p>
+
+    <p>
+        Желаю тебе, чтобы в новом году было меньше
+        переживаний, больше радостных моментов,
+        исполнения желаний и уверенности в завтрашнем дне.
+        Пусть рядом всегда будут близкие люди,
+        а в доме царят тепло, уют и счастье.
+    </p>
+
+    <p>
+        Очень хочу, чтобы ты чаще улыбался,
+        гордился собой и знал, что ты очень важный
+        и дорогой для меня человек.
+    </p>
+
+    <p>
+        С Новым годом, папа!
+        Спасибо, что ты есть. ❤️
+    </p>
+
+    <p class="signature">
+        С любовью, твой сын ❤️
+    </p>
+
+    <div class="decoration">✦ ❄ ✦</div>
+
+    <button class="close" onclick="closeLetter()">
+        Закрыть письмо
+    </button>
+
+</div>
+
+<script>
+
+// Снег
+function createSnow() {
+    const snow = document.getElementById("snow");
+
+    for (let i = 0; i < 80; i++) {
+        const flake = document.createElement("div");
+
+        flake.className = "snowflake";
+        flake.innerHTML = "❄";
+
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.fontSize = (Math.random() * 12 + 8) + "px";
+        flake.style.animationDuration = (Math.random() * 7 + 5) + "s";
+        flake.style.animationDelay = Math.random() * 8 + "s";
+
+        snow.appendChild(flake);
+    }
+}
+
+createSnow();
+
+// Открытие письма
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        letter.classList.add("show");
+    }, 1100);
+}
+
+// Закрытие письма
+function closeLetter() {
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+
+    letter.classList.remove("show");
+
+    setTimeout(() => {
+        envelope.classList.remove("open");
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>
